@@ -1,0 +1,8 @@
+{
+  "hello": "Hola!",
+  "notFound": {
+    "title": "No encontrado",
+    "description": "La página que buscas no existe.",
+    "goHome": "Ir al inicio"
+  }
+}
