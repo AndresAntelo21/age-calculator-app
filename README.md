@@ -1,115 +1,63 @@
-# Frontend Mentor - Age calculator app
+﻿# Age Calculator
 
-![Design preview for the Age calculator app coding challenge](preview.jpg)
+Enter a birth date to see your age in years, months, and days. The calculator uses today's date in your local time zone and runs entirely in the browser.
 
-## Welcome! 👋
+**[Try the live app](https://age-calculator-app-two-tau.vercel.app/)** · [Frontend Mentor challenge](https://www.frontendmentor.io/challenges/age-calculator-app-dF9DFFpj-Q) · [Source code](https://github.com/AndresAntelo21/age-calculator-app)
 
-Thanks for checking out this front-end coding challenge.
+## Overview
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+### The challenge
 
-**To do this challenge, you need a decent understanding of HTML, CSS and JavaScript.**
+Build a responsive calculator that accepts a day, month, and year, checks that they form a real date, and animates the result. The form flags empty fields, out-of-range values, impossible dates, and future birthdays.
 
-## The challenge
+### Screenshots
 
-Your challenge is to build out this age calculator app and get it looking as close to the design as possible.
+Both screenshots show the deployed app with the same birth date. The result changes with the current date.
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+| Desktop | Mobile |
+| :--- | :--- |
+| <img src="docs/screenshots/desktop.png" alt="Desktop calculator with the arrow button on the right and the age below" width="720"> | <img src="docs/screenshots/mobile.png" alt="Mobile calculator with the arrow centered between the inputs and results" width="190"> |
 
-Your users should be able to:
+## My process
 
-- View an age in years, months, and days after submitting a valid date through the form
-- Receive validation errors if:
-  - Any field is empty when the form is submitted
-  - The day number is not between 1-31
-  - The month number is not between 1-12
-  - The date is in the future
-  - The date is invalid e.g. 31/04/1991 (there are 30 days in April)
-- View the optimal layout for the interface depending on their device's screen size
-- See hover and focus states for all interactive elements on the page
-- **Bonus**: See the age numbers animate to their final number when the form is submitted
+### Built with
 
-### Want some support on the challenge? 
+- React and TypeScript for the form, validation state, and results
+- Tailwind CSS v4, CSS Grid, and Flexbox for responsive layouts
+- Vite for development and production builds
+- Node's built-in test runner for calendar calculations
+- Vercel for deployment
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+I separated the [calendar logic](src/features/age-calculator/age.ts) from the [React components](src/features/age-calculator/components/). The calculation accepts a reference date, so the [tests](tests/age.test.mjs) can check the same result every day. For example, someone born on September 24, 1984 was 38 years, 3 months, and 26 days old on January 19, 2023.
 
-## Where to find everything
+### What I learned
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design.
+**A valid day depends on the month and year.** JavaScript converts April 31 to May 1 automatically. Comparing the resulting day with the submitted day catches that rollover. The form then highlights all three fields and links them to one shared error message.
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`.
+**Calendar days and elapsed hours are different.** I read today's date locally, then use UTC midnight for date arithmetic. This keeps a daylight saving change from adding or subtracting an hour when counting the remaining days.
 
-If you would like the Figma design file to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### Challenges
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+The trickiest case was counting complete months when the starting day doesn't exist in the next month. I use the last available day in that month. For example, January 31 to February 29, 2024 counts as one month. On March 1, the result is one month and one day.
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+For accessibility, the form focuses the first invalid field. Screen readers get the final result without hearing every animation frame, and the counter skips the animation when reduced motion is enabled.
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+### Continued development
 
-## Using AI coding assistants
+The next step is to add browser tests for keyboard submission, focus after validation errors, and reduced motion. I would also test the error messages at high zoom on narrow screens.
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+## Run locally
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+With Node.js 24 and npm installed, run these commands from the project directory.
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install the versions in the lockfile |
+| `npm run dev` | Start the local development server |
+| `node --test tests/age.test.mjs` | Check date validation, leap years, and month boundaries |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Type-check and build for production |
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+## Author
 
-## Building your project
-
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
-
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
-
-## Deploying your project
-
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
-
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
-
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
-
-## Create a custom `README.md`
-
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
-
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
-
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
-
-## Submitting your solution
-
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
-
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
-
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+AndresAntelo21 · [Frontend Mentor](https://www.frontendmentor.io/profile/AndresAntelo21) · [GitHub](https://github.com/AndresAntelo21)
